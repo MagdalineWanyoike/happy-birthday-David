@@ -1361,3 +1361,9 @@ body.peach, body.peach-after {
 #bulb_green { animation-delay: 0.6s; }
 #bulb_pink { animation-delay: 0.8s; }
 #bulb_orange { animation-delay: 1s; }
+
+.message {
+  display: block;
+  position: relative;
+  z-index: 2;
+}
