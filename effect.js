@@ -190,33 +190,4 @@ $('document').ready(function(){
     $('.message p').hide();
     msgLoop();
 });
-		
-		var i;
-
-		function msgLoop (i) {
-			$("p:nth-child("+i+")").fadeOut('fast').delay(350).promise().done(function(){
-			i=i+1;
-			$("p:nth-child("+i+")").fadeIn('fast').delay(450);
-			if(i==50){
-				$("p:nth-child(49)").fadeOut('fast').promise().done(function () {
-					$('.cake').fadeIn('fast');
-				});
-				
-			}
-			else{
-				msgLoop(i);
-			}			
-
-		});
-			// body...
-		}
-		
-		msgLoop(0);
-		
-	});
 });
-
-
-
-
-//alert('hello');
