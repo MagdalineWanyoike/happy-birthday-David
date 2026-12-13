@@ -1312,58 +1312,21 @@ body.peach, body.peach-after {
   background: #FFF9EB !important;
 }
 #david-bg {
-  display: none;
+  display: block;
   position: fixed;
   inset: 0;
-  background: linear-gradient(rgba(255, 250, 238, 0.72), rgba(240, 249, 255, 0.72)),
-              url('WhatsApp%20Image%202026-12-13%20at%204.15.04%20PM.jpeg') center/cover no-repeat;
-  filter: blur(7px);
+  background: linear-gradient(rgba(255, 250, 238, 0.25), rgba(255, 250, 238, 0.35)),
+              url('WhatsApp%20Image%202026-12-13%20at%204.15.04%20PM.jpeg') center top / cover no-repeat;
+  filter: none;
+  opacity: 0.45;
   z-index: 0;
+  pointer-events: none;
 }
 .message {
   position: relative;
   z-index: 2;
 }
 .message p {
-  color: #3B2F2F !important;
-}
-
-@keyframes bulbFlicker {
-  0%, 100% {
-    opacity: 1;
-    filter: brightness(1.15) drop-shadow(0 0 10px rgba(255, 220, 120, 0.8));
-  }
-  45% {
-    opacity: 0.55;
-    filter: brightness(0.85);
-  }
-  70% {
-    opacity: 0.95;
-    filter: brightness(1.25);
-  }
-  85% {
-    opacity: 0.65;
-    filter: brightness(0.9);
-  }
-}
-
-.bulb-glow-yellow, .bulb-glow-yellow-after,
-.bulb-glow-red, .bulb-glow-red-after,
-.bulb-glow-blue, .bulb-glow-blue-after,
-.bulb-glow-green, .bulb-glow-green-after,
-.bulb-glow-pink, .bulb-glow-pink-after,
-.bulb-glow-orange, .bulb-glow-orange-after {
-  animation: bulbFlicker 1.2s infinite alternate ease-in-out;
-}
-
-#bulb_red { animation-delay: 0.2s; }
-#bulb_blue { animation-delay: 0.4s; }
-#bulb_green { animation-delay: 0.6s; }
-#bulb_pink { animation-delay: 0.8s; }
-#bulb_orange { animation-delay: 1s; }
-
-.message {
-  display: block;
-  position: relative;
-  z-index: 2;
+  color: #1F1717 !important;
+  text-shadow: 0 1px 8px rgba(255, 250, 238, 0.95);
 }

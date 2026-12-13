@@ -165,10 +165,30 @@ $('document').ready(function(){
 	});
 	
 	$('#story').click(function(){
-		$(this).fadeOut('fast'); $('#david-bg').fadeIn('fast');
-		$('.cake').fadeOut('fast').promise().done(function(){
-			$('.message').fadeIn('fast');
-		});
+    $(this).fadeOut('slow');
+    $('#david-bg').fadeTo(1200, 0.65);
+    $('.cake').fadeOut('fast').promise().done(function(){
+        $('.message').fadeIn(1000);
+    });
+
+    var i = 0;
+    function msgLoop() {
+        var lines = $('.message p');
+        if (i > 0) {
+            lines.eq(i - 1).fadeOut(900);
+        }
+        if (i < lines.length) {
+            lines.eq(i).delay(i === 0 ? 400 : 950).fadeIn(1400, function(){
+                i++;
+                setTimeout(msgLoop, 2400);
+            });
+        } else {
+            lines.last().fadeIn(1400);
+        }
+    }
+    $('.message p').hide();
+    msgLoop();
+});
 		
 		var i;
 
