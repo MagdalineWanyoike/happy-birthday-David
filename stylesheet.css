@@ -1327,3 +1327,37 @@ body.peach, body.peach-after {
 .message p {
   color: #3B2F2F !important;
 }
+
+@keyframes bulbFlicker {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.15) drop-shadow(0 0 10px rgba(255, 220, 120, 0.8));
+  }
+  45% {
+    opacity: 0.55;
+    filter: brightness(0.85);
+  }
+  70% {
+    opacity: 0.95;
+    filter: brightness(1.25);
+  }
+  85% {
+    opacity: 0.65;
+    filter: brightness(0.9);
+  }
+}
+
+.bulb-glow-yellow, .bulb-glow-yellow-after,
+.bulb-glow-red, .bulb-glow-red-after,
+.bulb-glow-blue, .bulb-glow-blue-after,
+.bulb-glow-green, .bulb-glow-green-after,
+.bulb-glow-pink, .bulb-glow-pink-after,
+.bulb-glow-orange, .bulb-glow-orange-after {
+  animation: bulbFlicker 1.2s infinite alternate ease-in-out;
+}
+
+#bulb_red { animation-delay: 0.2s; }
+#bulb_blue { animation-delay: 0.4s; }
+#bulb_green { animation-delay: 0.6s; }
+#bulb_pink { animation-delay: 0.8s; }
+#bulb_orange { animation-delay: 1s; }
