@@ -1311,66 +1311,45 @@ audio {
 body.peach, body.peach-after {
   background: #FFF9EB !important;
 }
+/* Vibrant festive birthday background + sharp portrait frame */
+body.peach, body.peach-after {
+  background: radial-gradient(circle at 20% 20%, #FFF4D6 0%, #FFE4EC 48%, #E6F4FF 100%) !important;
+  min-height: 100vh;
+}
 #david-bg {
-  display: block;
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(rgba(255, 252, 245, 0.58), rgba(255, 252, 245, 0.65)),
-              url('WhatsApp%20Image%202026-12-13%20at%204.15.04%20PM.jpeg') center top / cover no-repeat;
-  filter: brightness(1.35) contrast(0.92);
-  opacity: 0.38;
-  z-index: 0;
-  pointer-events: none;
+  display: none !important;
 }
-.message {
-  position: relative;
-  z-index: 2;
-}
-.message p {
-  color: #1A1414 !important;
-  background: rgba(255, 252, 245, 0.82);
-  display: inline-block;
-  padding: 8px 18px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-}
-
-/* Fancy portrait frame + gold-trimmed message card */
 #david-portrait {
-  display: none;
+  display: block !important;
   text-align: center;
-  margin: 15px auto 10px;
+  margin: 18px auto 8px;
   position: relative;
   z-index: 3;
 }
 #david-portrait img {
-  width: 130px;
-  height: 130px;
+  width: 145px;
+  height: 145px;
   object-fit: cover;
   object-position: center top;
   border-radius: 50%;
   border: 4px solid #F2B300;
-  box-shadow: 0 8px 24px rgba(242, 179, 0, 0.35);
+  box-shadow: 0 10px 26px rgba(242, 179, 0, 0.35);
+}
+.message {
+  position: relative;
+  z-index: 4;
 }
 .message p {
   font-family: 'Playfair Display', Georgia, serif !important;
   font-size: 26px !important;
-  letter-spacing: 0.4px;
-  border: 1.5px solid rgba(242, 179, 0, 0.55);
-  background: rgba(255, 253, 247, 0.92) !important;
+  color: #1F1618 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1.5px solid rgba(242, 179, 0, 0.65);
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 14px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08) !important;
 }
-.btn-primary {
-  font-family: 'Poppins', sans-serif !important;
-  border-radius: 999px !important;
-  padding: 10px 26px !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s ease;
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-}
-
 .cake {
   position: fixed !important;
   bottom: 36px !important;
@@ -1380,8 +1359,18 @@ body.peach, body.peach-after {
   z-index: 4 !important;
 }
 .fuego {
-  background: radial-gradient(circle, #FFF7AE 15%, #FF9800 55%, rgba(255, 69, 0, 0) 75%) !important;
-  box-shadow: 0 0 18px 6px rgba(255, 165, 0, 0.95) !important;
-  border-radius: 50% !important;
-  z-index: 5 !important;
+  width: 28px !important;
+  height: 52px !important;
+  margin-left: -14px !important;
+  top: -48px !important;
+  background: radial-gradient(ellipse at 50% 70%, #FFFFFF 12%, #FFE066 38%, #FF9800 68%, rgba(255, 69, 0, 0) 85%) !important;
+  box-shadow: 0 0 24px 8px rgba(255, 165, 0, 0.95) !important;
+  border-radius: 50% 50% 35% 35% !important;
+  z-index: 6 !important;
+}
+.btn-primary {
+  font-family: 'Poppins', sans-serif !important;
+  border-radius: 999px !important;
+  padding: 10px 26px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
