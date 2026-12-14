@@ -1495,3 +1495,22 @@ body.lights-on #david-portrait {
     opacity: 1;
   }
 }
+
+/* Place cake centered below portrait and keep lit through the ending message */
+#david-portrait {
+  margin: 150px auto 10px !important;
+}
+.cake, div.cake, .row .cake {
+  position: fixed !important;
+  top: 390px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translateX(-50%) scale(0.75) !important;
+  transform-origin: top center !important;
+  z-index: 4 !important;
+}
+.message {
+  margin-top: 195px !important;
+}
