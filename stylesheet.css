@@ -1668,3 +1668,8 @@ body.lights-on #sparkle-layer {
   font-size: 24px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
+
+/* Soft golden glow on message lines */
+.message p {
+  box-shadow: 0 10px 26px rgba(229, 169, 0, 0.22), 0 0 0 1px rgba(229, 169, 0, 0.45) !important;
+}

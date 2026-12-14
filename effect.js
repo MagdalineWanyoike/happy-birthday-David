@@ -106,6 +106,9 @@ $(document).ready(function(){
 	});
 
 	$('#light_candle').click(function(){
+		if (typeof confetti === "function") {
+			confetti({ particleCount: 65, spread: 65, origin: { y: 0.65 } });
+		}
 		$('.fuego').fadeIn('fast');
 		$(this).fadeOut('fast').promise().done(function(){
 			$('#wish_message').fadeIn(400);
