@@ -31,10 +31,14 @@ $(document).ready(function(){
 	createSparkles();
 
 	function positionBalloons() {
-		vw = $(window).width() / 2;
-		var offsets = [-300, -200, -100, 0, 100, 200, 300];
+		var winW = $(window).width();
+		vw = winW / 2;
+		var step = Math.min(100, Math.max(44, Math.floor((winW - 60) / 7)));
+		var offsets = [-3 * step, -2 * step, -1 * step, 0, 1 * step, 2 * step, 3 * step];
+		var balloonScale = winW < 640 ? 0.58 : 1;
 		for (var idx = 1; idx <= 7; idx++) {
-			$('#b' + idx + idx).animate({top: 150, left: vw + offsets[idx - 1] - 40}, 500);
+			$('#b' + idx + idx).css({ transform: 'scale(' + balloonScale + ')', transformOrigin: 'top center' })
+				.animate({ top: winW < 640 ? 115 : 150, left: vw + offsets[idx - 1] - (40 * balloonScale) }, 500);
 		}
 	}
 

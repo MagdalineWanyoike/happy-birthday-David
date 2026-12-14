@@ -1901,3 +1901,17 @@ body.lights-on #sparkle-layer {
     opacity: 0;
   }
 }
+
+/* Ensure all 7 DADDYYY balloons fit comfortably on mobile */
+@media (max-width: 640px) {
+  .balloons h2 {
+    font-size: 28px !important;
+  }
+}
+
+/* Ensure all 7 DADDYYY balloons fit comfortably on mobile */
+@media (max-width: 640px) {
+  .balloons h2 {
+    font-size: 28px !important;
+  }
+}
