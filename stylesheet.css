@@ -1936,3 +1936,16 @@ body.lights-on #sparkle-layer {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24) !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
 }
+
+/* Distinct warm-gold contrast for stationary Happy Birthday, Daddy heading */
+.message-heading {
+  color: #1F1608 !important;
+  background: linear-gradient(135deg, #FFE58F 0%, #FFC53D 100%) !important;
+  display: inline-block !important;
+  padding: 6px 18px !important;
+  border-radius: 10px !important;
+  border: 1px solid #D48806 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
