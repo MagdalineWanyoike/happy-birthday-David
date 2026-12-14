@@ -52,7 +52,7 @@ $(document).ready(function(){
 		$('body').addClass('lights-on peach');
 		$('#david-portrait').css('opacity', 0).show().delay(450).animate({opacity: 1}, 1300);
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#play').fadeIn(400);
+			$('#play').delay(500).fadeIn(1100);
 		});
 	});
 
@@ -67,14 +67,14 @@ $(document).ready(function(){
 		$('#bulb_orange').addClass('bulb-glow-orange-after');
 		$('body').addClass('peach-after');
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#bannar_coming').fadeIn(400);
+			$('#bannar_coming').delay(500).fadeIn(1100);
 		});
 	});
 
 	$('#bannar_coming').click(function(){
 		$('.bannar').addClass('bannar-come');
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#balloons_flying').fadeIn(400);
+			$('#balloons_flying').delay(500).fadeIn(1100);
 		});
 	});
 
@@ -94,14 +94,14 @@ $(document).ready(function(){
 			loopBalloon('#b' + i);
 		}
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#cake_fadein').fadeIn(400);
+			$('#cake_fadein').delay(500).fadeIn(1100);
 		});
 	});
 
 	$('#cake_fadein').click(function(){
 		$('.cake').fadeIn('fast');
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#light_candle').fadeIn(400);
+			$('#light_candle').delay(500).fadeIn(1100);
 		});
 	});
 
@@ -111,7 +111,7 @@ $(document).ready(function(){
 		}
 		$('.fuego').fadeIn('fast');
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#wish_message').fadeIn(400);
+			$('#wish_message').delay(500).fadeIn(1100);
 		});
 	});
 
