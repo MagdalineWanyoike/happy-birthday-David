@@ -158,6 +158,10 @@ $('document').ready(function(){
 	});
 
 	$('#story').click(function(){
+		if (typeof confetti === "function") {
+			confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+		}
+		$('#david-portrait').fadeIn(900);
 		$(this).fadeOut('slow');
 		$('#david-bg').fadeTo(1200, 0.35);
 		$('.cake').fadeOut('fast').promise().done(function(){
