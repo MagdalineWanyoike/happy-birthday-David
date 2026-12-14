@@ -1761,3 +1761,49 @@ body.lights-on #sparkle-layer {
   margin: 0 0 10px !important;
   text-align: center;
 }
+
+/* Hide top DAVID row and place cake beside portrait */
+.bannar-david,
+.bannar-come + .bannar-david {
+  display: none !important;
+}
+
+#david-portrait {
+  display: block !important;
+  margin: 42px auto 12px !important;
+  transform: translateX(-115px) !important;
+  position: relative !important;
+  z-index: 8 !important;
+}
+
+.cake,
+div.cake,
+.row .cake {
+  position: fixed !important;
+  top: 295px !important;
+  left: calc(50% + 125px) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: translateX(-50%) scale(0.70) !important;
+  transform-origin: top center !important;
+  z-index: 7 !important;
+}
+
+@media (max-width: 640px) {
+  #david-portrait {
+    margin: 28px auto 8px !important;
+    transform: translateX(-72px) !important;
+  }
+  #david-portrait img {
+    width: 130px !important;
+    height: 130px !important;
+  }
+  .cake,
+  div.cake,
+  .row .cake {
+    top: 255px !important;
+    left: calc(50% + 82px) !important;
+    transform: translateX(-50%) scale(0.54) !important;
+  }
+}
