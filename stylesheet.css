@@ -1379,3 +1379,21 @@ body, body.peach, body.peach-after {
   padding: 10px 26px !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
+
+/* Hard override: keep cake out of David face and hide dull full-screen photo */
+#david-bg, [id="david-bg"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+.cake, div.cake, .row .cake {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 24px !important;
+  right: 28px !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: scale(0.78) !important;
+  transform-origin: bottom right !important;
+  z-index: 20 !important;
+}
