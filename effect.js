@@ -135,24 +135,45 @@ $(document).ready(function(){
 		$(this).fadeOut('slow');
 		$('.cake').show();
 		$('.fuego').show();
-		$('.message').fadeIn(1000);
+
+		var msgBox = $('.message');
+		var col = msgBox.find('.col-md-12');
+		var lines = col.find('p');
+
+		if (!col.find('.message-track').length) {
+			lines.wrapAll('<div class="message-track"></div>');
+		}
+		var track = col.find('.message-track');
+		lines.removeClass('is-visible').addClass('rising-line').hide();
+		track.css({ transform: 'translateY(145px)', transition: 'none' });
+		msgBox.fadeIn(700);
 
 		var i = 0;
-		var lines = $('.message p');
-		lines.hide();
-		function msgLoop() {
+		var currentOffset = 145;
+
+		function revealNextLine() {
+			if (i >= lines.length) return;
+			var el = lines.eq(i);
+			el.show();
+			requestAnimationFrame(function() {
+				el.addClass('is-visible');
+			});
+
 			if (i > 0) {
-				lines.eq(i - 1).fadeOut(600);
-			}
-			if (i < lines.length) {
-				lines.eq(i).delay(i === 0 ? 300 : 600).fadeIn(950, function(){
-					i++;
-					setTimeout(msgLoop, 1500);
+				var stepUp = el.outerHeight(true) + 12;
+				currentOffset -= stepUp;
+				track.css({
+					transition: 'transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)',
+					transform: 'translateY(' + currentOffset + 'px)'
 				});
-			} else {
-				lines.last().fadeIn(950);
+			}
+
+			i++;
+			if (i < lines.length) {
+				setTimeout(revealNextLine, 2100);
 			}
 		}
-		msgLoop();
+
+		setTimeout(revealNextLine, 500);
 	});
 });

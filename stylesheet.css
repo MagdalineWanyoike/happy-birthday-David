@@ -1688,3 +1688,47 @@ body.lights-on #sparkle-layer {
 .message {
   margin-top: 295px !important;
 }
+
+/* Rising upward credits-style scroll for message sentences */
+.message {
+  position: fixed !important;
+  bottom: 18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(92vw, 680px) !important;
+  height: 230px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  z-index: 12 !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 88%, transparent 100%);
+}
+.message .col-md-12 {
+  position: relative;
+  height: 100%;
+}
+.message-heading {
+  margin: 0 0 8px !important;
+  text-align: center;
+}
+.message-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  will-change: transform;
+}
+.message p.rising-line {
+  display: block !important;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+  margin: 0 auto !important;
+  max-width: 620px;
+  text-align: center;
+}
+.message p.rising-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
