@@ -8,15 +8,16 @@ $(document).ready(function(){
 
 	function createSparkles() {
 		var layer = $('#sparkle-layer');
-		if (!layer.length || layer.children().length > 0) return;
+		if (!layer.length) return;
+		layer.empty();
 		for (var s = 0; s < 42; s++) {
 			var size = (3.5 + Math.random() * 5).toFixed(1) + "px";
 			var left = (Math.random() * 100).toFixed(1) + "%";
-			var dur = (10 + Math.random() * 8).toFixed(1) + "s";
-			var delay = (Math.random() * 6).toFixed(1) + "s";
-			var drift = ((Math.random() - 0.5) * 50).toFixed(0) + "px";
-			var peak = (0.20 + Math.random() * 0.25).toFixed(2);
-			$('<span class="sparkle-dot"></span>').css({
+			var dur = (9 + Math.random() * 7).toFixed(1) + "s";
+			var delay = (Math.random() * 4.5).toFixed(1) + "s";
+			var drift = ((Math.random() - 0.5) * 60).toFixed(0) + "px";
+			var peak = (0.25 + Math.random() * 0.28).toFixed(2);
+			$('<span class="sparkle-dot falling-shimmer"></span>').css({
 				width: size,
 				height: size,
 				left: left,
@@ -49,6 +50,7 @@ $(document).ready(function(){
 		$('#bulb_green').addClass('bulb-glow-green');
 		$('#bulb_pink').addClass('bulb-glow-pink');
 		$('#bulb_orange').addClass('bulb-glow-orange');
+		createSparkles();
 		$('body').addClass('lights-on peach');
 		$('#david-portrait').css('opacity', 0).show().delay(450).animate({opacity: 1}, 1300);
 		$(this).fadeOut('fast').promise().done(function(){

@@ -1863,3 +1863,41 @@ nav.navbar {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
+
+/* Falling shimmers after Turn On Lights */
+#sparkle-layer {
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+body.lights-on #sparkle-layer {
+  opacity: 1;
+}
+.sparkle-dot.falling-shimmer {
+  position: absolute;
+  top: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #ffd54f 55%, rgba(255, 213, 79, 0) 100%);
+  box-shadow: 0 0 8px rgba(255, 215, 64, 0.7);
+  animation: shimmerFall var(--dur, 11s) linear var(--delay, 0s) infinite;
+}
+@keyframes shimmerFall {
+  0% {
+    transform: translate3d(0, -16px, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--peak-opacity, 0.45);
+  }
+  85% {
+    opacity: var(--peak-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 105vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
