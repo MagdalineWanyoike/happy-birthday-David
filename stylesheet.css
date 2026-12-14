@@ -1807,3 +1807,40 @@ div.cake,
     transform: translateX(-50%) scale(0.54) !important;
   }
 }
+
+/* Final responsive layout override for phone vs. laptop */
+@media (max-width: 768px) {
+  #david-portrait {
+    display: block !important;
+    margin: 26px auto 10px !important;
+    transform: translateX(-68px) !important;
+    position: relative !important;
+    z-index: 8 !important;
+  }
+  #david-portrait img {
+    width: 118px !important;
+    height: 118px !important;
+  }
+  .cake,
+  div.cake,
+  .row .cake {
+    position: fixed !important;
+    top: 235px !important;
+    left: calc(50% + 78px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: translateX(-50%) scale(0.48) !important;
+    transform-origin: top center !important;
+    z-index: 7 !important;
+  }
+  .message {
+    width: 94vw !important;
+    height: 250px !important;
+    bottom: 16px !important;
+  }
+  .message p {
+    font-size: 18px !important;
+    padding: 8px 12px !important;
+  }
+}
