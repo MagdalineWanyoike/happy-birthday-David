@@ -140,15 +140,15 @@ $('document').ready(function(){
 		lines.hide();
 		function msgLoop() {
 			if (i > 0) {
-				lines.eq(i - 1).fadeOut(900);
+				lines.eq(i - 1).fadeOut(600);
 			}
 			if (i < lines.length) {
-				lines.eq(i).delay(i === 0 ? 400 : 950).fadeIn(1400, function(){
+				lines.eq(i).delay(i === 0 ? 300 : 600).fadeIn(950, function(){
 					i++;
-					setTimeout(msgLoop, 2400);
+					setTimeout(msgLoop, 1500);
 				});
 			} else {
-				lines.last().fadeIn(1400);
+				lines.last().fadeIn(950);
 			}
 		}
 		msgLoop();
