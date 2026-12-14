@@ -1397,3 +1397,15 @@ body, body.peach, body.peach-after {
   transform-origin: bottom right !important;
   z-index: 20 !important;
 }
+
+    .cake, div.cake, .row .cake {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 24px !important;
+  left: 28px !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: scale(0.78) !important;
+  transform-origin: bottom left !important;
+  z-index: 20 !important;
+}
