@@ -5,16 +5,17 @@ $(window).load(function(){
 
 $('document').ready(function(){
 	var vw;
-	$(window).resize(function(){
+	function positionBalloons() {
 		vw = $(window).width()/2;
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
-		$('#b11').animate({top:240, left: vw-350},500);
-		$('#b22').animate({top:240, left: vw-250},500);
-		$('#b33').animate({top:240, left: vw-150},500);
-		$('#b44').animate({top:240, left: vw-50},500);
-		$('#b55').animate({top:240, left: vw+50},500);
-		$('#b66').animate({top:240, left: vw+150},500);
-		$('#b77').animate({top:240, left: vw+250},500);
+		var offsets = [-350, -250, -150, -50, 50, 150, 250, 350];
+		for (var idx = 1; idx <= 8; idx++) {
+			$('#b' + idx + idx).animate({top: 150, left: vw + offsets[idx - 1] - 40}, 500);
+		}
+	}
+
+	$(window).resize(function(){
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
+		positionBalloons();
 	});
 
 	$('#turn_on').click(function(){
@@ -39,7 +40,6 @@ $('document').ready(function(){
 		$('#bulb_green').addClass('bulb-glow-green-after');
 		$('#bulb_pink').addClass('bulb-glow-pink-after');
 		$('#bulb_orange').addClass('bulb-glow-orange-after');
-		$('body').css('backgroud-color','#FFF');
 		$('body').addClass('peach-after');
 		$(this).fadeOut('fast').promise().done(function(){
 			$('#bannar_coming').fadeIn(400);
@@ -53,67 +53,21 @@ $('document').ready(function(){
 		});
 	});
 
-	function loopOne() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b1').animate({left:randleft,bottom:randtop},10000,function(){
-			loopOne();
-		});
-	}
-	function loopTwo() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b2').animate({left:randleft,bottom:randtop},10000,function(){
-			loopTwo();
-		});
-	}
-	function loopThree() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b3').animate({left:randleft,bottom:randtop},10000,function(){
-			loopThree();
-		});
-	}
-	function loopFour() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b4').animate({left:randleft,bottom:randtop},10000,function(){
-			loopFour();
-		});
-	}
-	function loopFive() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b5').animate({left:randleft,bottom:randtop},10000,function(){
-			loopFive();
-		});
-	}
-	function loopSix() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b6').animate({left:randleft,bottom:randtop},10000,function(){
-			loopSix();
-		});
-	}
-	function loopSeven() {
-		var randleft = 1000*Math.random();
-		var randtop = 500*Math.random();
-		$('#b7').animate({left:randleft,bottom:randtop},10000,function(){
-			loopSeven();
+	function loopBalloon(selector) {
+		var randleft = ($(window).width() - 100) * Math.random();
+		var randtop = 450 * Math.random();
+		$(selector).animate({left: randleft, bottom: randtop}, 10000, function(){
+			loopBalloon(selector);
 		});
 	}
 
 	$('#balloons_flying').click(function(){
-		$('.balloon-border').animate({top:-500},8000);
+		$('.balloon-border').animate({top: -500}, 8000);
 		$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
-		$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
-		loopOne();
-		loopTwo();
-		loopThree();
-		loopFour();
-		loopFive();
-		loopSix();
-		loopSeven();
+		$('#b2,#b3,#b6,#b8').addClass('balloons-rotate-behaviour-two');
+		for (var i = 1; i <= 8; i++) {
+			loopBalloon('#b' + i);
+		}
 		$(this).fadeOut('fast').promise().done(function(){
 			$('#cake_fadein').fadeIn(400);
 		});
@@ -134,23 +88,12 @@ $('document').ready(function(){
 	});
 
 	$('#wish_message').click(function(){
-		vw = $(window).width()/2;
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
-		$('#b1').attr('id','b11');
-		$('#b2').attr('id','b22');
-		$('#b3').attr('id','b33');
-		$('#b4').attr('id','b44');
-		$('#b5').attr('id','b55');
-		$('#b6').attr('id','b66');
-		$('#b7').attr('id','b77');
-		$('#b11').animate({top:240, left: vw-350},500);
-		$('#b22').animate({top:240, left: vw-250},500);
-		$('#b33').animate({top:240, left: vw-150},500);
-		$('#b44').animate({top:240, left: vw-50},500);
-		$('#b55').animate({top:240, left: vw+50},500);
-		$('#b66').animate({top:240, left: vw+150},500);
-		$('#b77').animate({top:240, left: vw+250},500);
-		$('.balloons').css('opacity','0.9');
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
+		for (var i = 1; i <= 8; i++) {
+			$('#b' + i).attr('id', 'b' + i + i);
+		}
+		positionBalloons();
+		$('.balloons').css('opacity', '0.9');
 		$('.balloons h2').fadeIn(600);
 		$(this).fadeOut('fast').promise().done(function(){
 			$('#story').fadeIn(400);
@@ -161,12 +104,10 @@ $('document').ready(function(){
 		if (typeof confetti === "function") {
 			confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
 		}
-		$('#david-portrait').fadeIn(900);
 		$(this).fadeOut('slow');
-		$('#david-bg').fadeTo(1200, 0.35);
-		$('.cake').fadeOut('fast').promise().done(function(){
-			$('.message').fadeIn(1000);
-		});
+		$('.cake').show();
+		$('.fuego').show();
+		$('.message').fadeIn(1000);
 
 		var i = 0;
 		var lines = $('.message p');
