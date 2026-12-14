@@ -1583,10 +1583,11 @@ body.lights-on #sparkle-layer {
   position: absolute;
   bottom: -16px;
   border-radius: 50%;
-  background: radial-gradient(circle, #FFFFFF 20%, #FFE07D 65%, rgba(255, 224, 125, 0) 100%);
-  box-shadow: 0 0 10px rgba(255, 210, 90, 0.85);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 15%, rgba(255, 224, 125, 0.45) 60%, rgba(255, 224, 125, 0) 100%);
+  box-shadow: 0 0 6px rgba(255, 210, 90, 0.35);
+  filter: blur(0.6px);
   opacity: 0;
-  animation: sparkleRise var(--dur, 9s) linear var(--delay, 0s) infinite;
+  animation: sparkleRise var(--dur, 12s) linear var(--delay, 0s) infinite;
 }
 @keyframes sparkleRise {
   0% {
