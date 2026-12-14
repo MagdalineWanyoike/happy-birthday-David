@@ -1732,3 +1732,11 @@ body.lights-on #sparkle-layer {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Keep floating balloons behind David's portrait */
+.balloons {
+  z-index: 2 !important;
+}
+#david-portrait {
+  z-index: 8 !important;
+}
