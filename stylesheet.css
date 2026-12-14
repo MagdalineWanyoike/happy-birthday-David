@@ -1605,3 +1605,13 @@ body.lights-on #sparkle-layer {
     opacity: 0;
   }
 }
+
+/* Force preloader off and main container on */
+.loading {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+.container {
+  display: block !important;
+}
