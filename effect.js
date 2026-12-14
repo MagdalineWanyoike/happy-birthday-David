@@ -4,6 +4,14 @@ $(window).load(function(){
 });
 
 $('document').ready(function(){
+
+	setTimeout(function(){
+		if ($('.loading').is(':visible')) {
+			$('.loading').fadeOut('fast');
+			$('.container').fadeIn('fast');
+		}
+	}, 1200);
+
 	var vw;
 	function positionBalloons() {
 		vw = $(window).width()/2;
