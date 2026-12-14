@@ -1514,3 +1514,15 @@ body.lights-on #david-portrait {
 .message {
   margin-top: 195px !important;
 }
+
+/* Style the DAVID line beneath the BIRTHDAY pennants */
+.bannar-david span {
+  display: inline-block;
+  background: #FFFDF7;
+  color: #24362B;
+  border: 2px solid #8CB33A;
+  border-radius: 6px;
+  padding: 2px 9px;
+  margin: 0 3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
