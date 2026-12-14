@@ -1566,3 +1566,41 @@ body.lights-on #david-portrait {
     padding: 8px 14px !important;
   }
 }
+
+/* Soft rising sparkles behind balloons, portrait, cake, and message */
+#sparkle-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+body.lights-on #sparkle-layer {
+  display: block;
+}
+.sparkle-dot {
+  position: absolute;
+  bottom: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 20%, #FFE07D 65%, rgba(255, 224, 125, 0) 100%);
+  box-shadow: 0 0 10px rgba(255, 210, 90, 0.85);
+  opacity: 0;
+  animation: sparkleRise var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+@keyframes sparkleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--peak-opacity, 0.85);
+  }
+  80% {
+    opacity: var(--peak-opacity, 0.75);
+  }
+  100% {
+    transform: translateY(-108vh) translateX(var(--drift, 18px)) scale(1.1);
+    opacity: 0;
+  }
+}

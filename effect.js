@@ -18,6 +18,30 @@ $('document').ready(function(){
 		positionBalloons();
 	});
 
+	
+	function createSparkles() {
+		var layer = $('#sparkle-layer');
+		if (!layer.length || layer.children().length > 0) return;
+		for (var s = 0; s < 28; s++) {
+			var size = (5 + Math.random() * 7).toFixed(1) + "px";
+			var left = (Math.random() * 100).toFixed(1) + "%";
+			var dur = (7 + Math.random() * 7).toFixed(1) + "s";
+			var delay = (Math.random() * 6).toFixed(1) + "s";
+			var drift = ((Math.random() - 0.5) * 50).toFixed(0) + "px";
+			var peak = (0.45 + Math.random() * 0.45).toFixed(2);
+			$('<span class="sparkle-dot"></span>').css({
+				width: size,
+				height: size,
+				left: left,
+				"--dur": dur,
+				"--delay": delay,
+				"--drift": drift,
+				"--peak-opacity": peak
+			}).appendTo(layer);
+		}
+	}
+	createSparkles();
+
 	$('#turn_on').click(function(){
 		$('#bulb_yellow').addClass('bulb-glow-yellow');
 		$('#bulb_red').addClass('bulb-glow-red');
