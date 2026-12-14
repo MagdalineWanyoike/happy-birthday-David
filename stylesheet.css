@@ -1370,3 +1370,18 @@ body.peach, body.peach-after {
 .btn-primary:hover {
   transform: translateY(-2px);
 }
+
+.cake {
+  position: fixed !important;
+  bottom: 36px !important;
+  top: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 4 !important;
+}
+.fuego {
+  background: radial-gradient(circle, #FFF7AE 15%, #FF9800 55%, rgba(255, 69, 0, 0) 75%) !important;
+  box-shadow: 0 0 18px 6px rgba(255, 165, 0, 0.95) !important;
+  border-radius: 50% !important;
+  z-index: 5 !important;
+}
