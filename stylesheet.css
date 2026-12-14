@@ -1673,3 +1673,18 @@ body.lights-on #sparkle-layer {
 .message p {
   box-shadow: 0 10px 26px rgba(229, 169, 0, 0.22), 0 0 0 1px rgba(229, 169, 0, 0.45) !important;
 }
+
+/* Keep portrait below top text and push cake lower so nothing overlaps */
+#david-portrait {
+  display: block !important;
+  margin: 35px auto 12px !important;
+  position: relative !important;
+  z-index: 7 !important;
+}
+.cake, div.cake, .row .cake {
+  top: 515px !important;
+  z-index: 4 !important;
+}
+.message {
+  margin-top: 295px !important;
+}
