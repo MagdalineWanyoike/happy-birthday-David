@@ -1740,3 +1740,24 @@ body.lights-on #sparkle-layer {
 #david-portrait {
   z-index: 8 !important;
 }
+
+/* Tall upward scroll window so sentences rise cleanly and fade out at the top */
+.message {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(92vw, 680px) !important;
+  height: 340px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  z-index: 12 !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.15) 18%, black 42%, black 92%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.15) 18%, black 42%, black 92%, transparent 100%) !important;
+}
+.message-heading {
+  position: relative;
+  z-index: 14;
+  margin: 0 0 10px !important;
+  text-align: center;
+}

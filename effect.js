@@ -145,35 +145,40 @@ $(document).ready(function(){
 		}
 		var track = col.find('.message-track');
 		lines.removeClass('is-visible').addClass('rising-line').hide();
-		track.css({ transform: 'translateY(145px)', transition: 'none' });
-		msgBox.fadeIn(700);
+
+		var currentOffset = 230;
+		track.css({ transform: 'translateY(' + currentOffset + 'px)', transition: 'none' });
+		msgBox.fadeIn(600);
 
 		var i = 0;
-		var currentOffset = 145;
 
-		function revealNextLine() {
-			if (i >= lines.length) return;
-			var el = lines.eq(i);
-			el.show();
-			requestAnimationFrame(function() {
-				el.addClass('is-visible');
-			});
+		function stepUpward() {
+			if (i < lines.length) {
+				var el = lines.eq(i);
+				el.show();
+				requestAnimationFrame(function() {
+					el.addClass('is-visible');
+				});
 
-			if (i > 0) {
-				var stepUp = el.outerHeight(true) + 12;
+				var stepUp = (el.outerHeight(true) || 58) + 14;
 				currentOffset -= stepUp;
 				track.css({
-					transition: 'transform 1.1s cubic-bezier(0.22, 1, 0.36, 1)',
+					transition: 'transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)',
 					transform: 'translateY(' + currentOffset + 'px)'
 				});
-			}
 
-			i++;
-			if (i < lines.length) {
-				setTimeout(revealNextLine, 2100);
+				i++;
+				setTimeout(stepUpward, 2000);
+			} else {
+				var trackHeight = track.outerHeight(true) || 600;
+				var finalOffset = -(trackHeight - 130);
+				track.css({
+					transition: 'transform 3.5s ease-out',
+					transform: 'translateY(' + finalOffset + 'px)'
+				});
 			}
 		}
 
-		setTimeout(revealNextLine, 500);
+		setTimeout(stepUpward, 400);
 	});
 });
