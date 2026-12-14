@@ -1643,3 +1643,28 @@ body.lights-on #sparkle-layer {
   position: relative !important;
   z-index: 9 !important;
 }
+
+/* Show DAVID banner row below HAPPY BIRTHDAY when banner enters */
+.bannar-david {
+  display: none;
+  text-align: center;
+  margin-top: 8px;
+  position: relative;
+  z-index: 6;
+}
+.bannar-come + .bannar-david {
+  display: block;
+  animation: portraitFadeIn 0.8s ease-out forwards;
+}
+.bannar-david span {
+  display: inline-block;
+  background: #FFFDF7;
+  color: #24362B;
+  border: 2px solid #8CB33A;
+  border-radius: 6px;
+  padding: 2px 10px;
+  margin: 0 3px;
+  font-weight: 700;
+  font-size: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
