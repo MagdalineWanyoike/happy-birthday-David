@@ -1441,3 +1441,19 @@ body, body.peach, body.peach-after {
 .message {
   margin-top: 12px !important;
 }
+
+/* Start dark before lights are turned on; reveal champagne background + portrait on #turn_on */
+body:not(.lights-on) {
+  background: #08080A !important;
+  min-height: 100vh;
+}
+body.lights-on, body.lights-on.peach, body.lights-on.peach-after {
+  background: radial-gradient(circle at top, #FFFDF7 0%, #FFF5DC 55%, #FCE6B4 100%) !important;
+  min-height: 100vh;
+}
+#david-portrait {
+  display: none;
+}
+body.lights-on #david-portrait {
+  display: block;
+}
