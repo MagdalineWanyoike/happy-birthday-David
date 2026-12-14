@@ -31,14 +31,14 @@ $(document).ready(function(){
 
 	function positionBalloons() {
 		vw = $(window).width() / 2;
-		var offsets = [-350, -250, -150, -50, 50, 150, 250, 350];
-		for (var idx = 1; idx <= 8; idx++) {
+		var offsets = [-300, -200, -100, 0, 100, 200, 300];
+		for (var idx = 1; idx <= 7; idx++) {
 			$('#b' + idx + idx).animate({top: 150, left: vw + offsets[idx - 1] - 40}, 500);
 		}
 	}
 
 	$(window).resize(function(){
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
 		positionBalloons();
 	});
 
@@ -90,7 +90,7 @@ $(document).ready(function(){
 		$('.balloon-border').animate({top: -500}, 8000);
 		$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
 		$('#b2,#b3,#b6,#b8').addClass('balloons-rotate-behaviour-two');
-		for (var i = 1; i <= 8; i++) {
+		for (var i = 1; i <= 7; i++) {
 			loopBalloon('#b' + i);
 		}
 		$(this).fadeOut('fast').promise().done(function(){
@@ -113,8 +113,8 @@ $(document).ready(function(){
 	});
 
 	$('#wish_message').click(function(){
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
-		for (var i = 1; i <= 8; i++) {
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+		for (var i = 1; i <= 7; i++) {
 			$('#b' + i).attr('id', 'b' + i + i);
 		}
 		positionBalloons();
