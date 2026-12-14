@@ -3,30 +3,9 @@ $(window).load(function(){
 	$('.container').fadeIn('fast');
 });
 
-$('document').ready(function(){
-
-	setTimeout(function(){
-		if ($('.loading').is(':visible')) {
-			$('.loading').fadeOut('fast');
-			$('.container').fadeIn('fast');
-		}
-	}, 1200);
-
+$(document).ready(function(){
 	var vw;
-	function positionBalloons() {
-		vw = $(window).width()/2;
-		var offsets = [-350, -250, -150, -50, 50, 150, 250, 350];
-		for (var idx = 1; idx <= 8; idx++) {
-			$('#b' + idx + idx).animate({top: 150, left: vw + offsets[idx - 1] - 40}, 500);
-		}
-	}
 
-	$(window).resize(function(){
-		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
-		positionBalloons();
-	});
-
-	
 	function createSparkles() {
 		var layer = $('#sparkle-layer');
 		if (!layer.length || layer.children().length > 0) return;
@@ -50,6 +29,19 @@ $('document').ready(function(){
 	}
 	createSparkles();
 
+	function positionBalloons() {
+		vw = $(window).width() / 2;
+		var offsets = [-350, -250, -150, -50, 50, 150, 250, 350];
+		for (var idx = 1; idx <= 8; idx++) {
+			$('#b' + idx + idx).animate({top: 150, left: vw + offsets[idx - 1] - 40}, 500);
+		}
+	}
+
+	$(window).resize(function(){
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8').stop();
+		positionBalloons();
+	});
+
 	$('#turn_on').click(function(){
 		$('#bulb_yellow').addClass('bulb-glow-yellow');
 		$('#bulb_red').addClass('bulb-glow-red');
@@ -63,11 +55,10 @@ $('document').ready(function(){
 			$('#play').fadeIn(400);
 		});
 	});
-	});
 
 	$('#play').click(function(){
 		var audio = $('.song')[0];
-		audio.play();
+		if (audio) audio.play();
 		$('#bulb_yellow').addClass('bulb-glow-yellow-after');
 		$('#bulb_red').addClass('bulb-glow-red-after');
 		$('#bulb_blue').addClass('bulb-glow-blue-after');

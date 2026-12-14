@@ -194,5 +194,21 @@ setTimeout(function() {
   setTimeout(revealPage, 500);
 })();
 </script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+<script src="effect.js?v=4"></script>
+<script>
+(function() {
+  function revealPage() {
+    var l = document.querySelector(".loading");
+    var c = document.querySelector(".container");
+    if (l) { l.style.display = "none"; l.style.visibility = "hidden"; }
+    if (c) { c.style.display = "block"; c.style.visibility = "visible"; }
+  }
+  revealPage();
+  window.addEventListener("DOMContentLoaded", revealPage);
+  window.addEventListener("load", revealPage);
+})();
+</script>
 </body>
 </html>
