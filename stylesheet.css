@@ -1317,7 +1317,7 @@ body.peach, body.peach-after {
   min-height: 100vh;
 }
 /* Champagne gold & ivory birthday background */
-body, body.peach, body.peach-after {
+body.disabled-default-bg {
   background: radial-gradient(circle at top, #FFFDF7 0%, #FFF5DC 55%, #FCE6B4 100%) !important;
   min-height: 100vh;
 }
@@ -1325,7 +1325,7 @@ body, body.peach, body.peach-after {
   display: none !important;
 }
 #david-portrait {
-  display: block !important;
+  display: none !important;
   text-align: center;
   margin: 18px auto 8px;
   position: relative;
@@ -1412,7 +1412,7 @@ body, body.peach, body.peach-after {
 
 /* Keep 8 balloons higher, enlarge portrait below balloons, and place cake right beside portrait */
 #david-portrait {
-  display: block !important;
+  display: none !important;
   text-align: center;
   margin: 195px auto 12px !important;
   position: relative;
@@ -1456,4 +1456,42 @@ body.lights-on, body.lights-on.peach, body.lights-on.peach-after {
 }
 body.lights-on #david-portrait {
   display: block;
+}
+
+/* Pure black until Turn On Lights is clicked, then dim-to-bright reveal */
+html, body {
+  background-color: #000000 !important;
+  background-image: none !important;
+  transition: background 1.6s ease, filter 1.6s ease;
+}
+body.lights-on, body.lights-on.peach, body.lights-on.peach-after {
+  background: radial-gradient(circle at top, #FFFDF7 0%, #FFF5DC 55%, #FCE6B4 100%) !important;
+  animation: roomBrighten 1.8s ease-out forwards;
+}
+@keyframes roomBrighten {
+  0% {
+    filter: brightness(0.25);
+  }
+  55% {
+    filter: brightness(0.65);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+#david-portrait {
+  display: none !important;
+  opacity: 0;
+}
+body.lights-on #david-portrait {
+  display: block !important;
+  animation: portraitFadeIn 1.6s ease-in 0.5s forwards;
+}
+@keyframes portraitFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

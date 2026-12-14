@@ -25,10 +25,12 @@ $('document').ready(function(){
 		$('#bulb_green').addClass('bulb-glow-green');
 		$('#bulb_pink').addClass('bulb-glow-pink');
 		$('#bulb_orange').addClass('bulb-glow-orange');
-		$('body').addClass('peach');
+		$('body').addClass('lights-on peach');
+		$('#david-portrait').css('opacity', 0).show().delay(450).animate({opacity: 1}, 1300);
 		$(this).fadeOut('fast').promise().done(function(){
 			$('#play').fadeIn(400);
 		});
+	});
 	});
 
 	$('#play').click(function(){
