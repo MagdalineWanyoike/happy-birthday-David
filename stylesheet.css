@@ -1615,3 +1615,31 @@ body.lights-on #sparkle-layer {
 .container {
   display: block !important;
 }
+
+/* Move portrait higher below banner, keep cake below portrait, and ensure message button/text show */
+#david-portrait {
+  display: block !important;
+  margin: 25px auto 12px !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+.cake, div.cake, .row .cake {
+  position: fixed !important;
+  top: 410px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translateX(-50%) scale(0.75) !important;
+  transform-origin: top center !important;
+  z-index: 4 !important;
+}
+#story, .btn-primary {
+  position: relative !important;
+  z-index: 10 !important;
+}
+.message {
+  margin-top: 215px !important;
+  position: relative !important;
+  z-index: 9 !important;
+}

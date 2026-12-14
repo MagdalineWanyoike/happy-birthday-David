@@ -121,7 +121,7 @@ $(document).ready(function(){
 		$('.balloons').css('opacity', '0.9');
 		$('.balloons h2').fadeIn(600);
 		$(this).fadeOut('fast').promise().done(function(){
-			$('#story').fadeIn(400);
+			$('#story').css('display', 'inline-block').hide().fadeIn(400);
 		});
 	});
 
