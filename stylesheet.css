@@ -1915,3 +1915,24 @@ body.lights-on #sparkle-layer {
     font-size: 28px !important;
   }
 }
+
+/* High-contrast card styling for Happy Birthday, Daddy and rising message lines */
+.message-heading {
+  color: #FFFDF7 !important;
+  background: rgba(34, 24, 18, 0.88) !important;
+  display: inline-block !important;
+  padding: 6px 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 213, 79, 0.55) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
+}
+.message p,
+.message p.rising-line {
+  color: #FFFDF7 !important;
+  background: rgba(34, 24, 18, 0.86) !important;
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 213, 79, 0.45) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
