@@ -1315,10 +1315,10 @@ body.peach, body.peach-after {
   display: block;
   position: fixed;
   inset: 0;
-  background: linear-gradient(rgba(255, 250, 238, 0.25), rgba(255, 250, 238, 0.35)),
+  background: linear-gradient(rgba(255, 252, 245, 0.58), rgba(255, 252, 245, 0.65)),
               url('WhatsApp%20Image%202026-12-13%20at%204.15.04%20PM.jpeg') center top / cover no-repeat;
-  filter: none;
-  opacity: 0.45;
+  filter: brightness(1.35) contrast(0.92);
+  opacity: 0.38;
   z-index: 0;
   pointer-events: none;
 }
@@ -1327,6 +1327,10 @@ body.peach, body.peach-after {
   z-index: 2;
 }
 .message p {
-  color: #1F1717 !important;
-  text-shadow: 0 1px 8px rgba(255, 250, 238, 0.95);
+  color: #1A1414 !important;
+  background: rgba(255, 252, 245, 0.82);
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }

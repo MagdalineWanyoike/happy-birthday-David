@@ -159,7 +159,7 @@ $('document').ready(function(){
 
 	$('#story').click(function(){
 		$(this).fadeOut('slow');
-		$('#david-bg').fadeTo(1200, 0.7);
+		$('#david-bg').fadeTo(1200, 0.35);
 		$('.cake').fadeOut('fast').promise().done(function(){
 			$('.message').fadeIn(1000);
 		});
